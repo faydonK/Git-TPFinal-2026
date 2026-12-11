@@ -13,3 +13,7 @@ test_rules
 Thumbs.db
 .idea/
 .vscode/
+
+# Sauvegardes de grilles (le dossier reste versionné grâce à .gitkeep)
+saves/*
+!saves/.gitkeep
