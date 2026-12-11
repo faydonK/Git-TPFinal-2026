@@ -12,4 +12,11 @@
  */
 int saveGrid(Cell **grid, const char *name);
 
+/*
+ * Charge une grille depuis le fichier `path`.
+ * Retourne une nouvelle grille allouée, ou NULL si le fichier est introuvable
+ * ou invalide (mauvaise taille, caractère inconnu) ou si l'allocation échoue.
+ */
+Cell **loadGrid(const char *path);
+
 #endif
