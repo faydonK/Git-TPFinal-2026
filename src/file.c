@@ -1,0 +1,48 @@
+/*
+ * Game of Life — sauvegarde et chargement de grilles
+ */
+
+#include <stdio.h>
+#include <string.h>
+#include "file.h"
+
+/* Un nom valide est non vide et ne contient aucun séparateur de chemin. */
+static int isValidName(const char *name)
+{
+    if (name == NULL || name[0] == '\0') {
+        return 0;
+    }
+    return strpbrk(name, "/\\") == NULL;
+}
+
+int saveGrid(Cell **grid, const char *name)
+{
+    if (!isValidName(name)) {
+        return -1;
+    }
+
+    char path[256];
+    int written = snprintf(path, sizeof(path), "%s/%s.txt", SAVE_DIR, name);
+    if (written < 0 || (size_t) written >= sizeof(path)) {
+        return -1;
+    }
+
+    FILE *file = fopen(path, "w");
+    if (file == NULL) {
+        return -1;
+    }
+
+    for (int i = 0; i < GRID_SIZE; i++) {
+        for (int j = 0; j < GRID_SIZE; j++) {
+            fputc(grid[i][j].status == ALIVE ? 'X' : '.', file);
+        }
+        fputc('\n', file);
+    }
+
+    /* fclose peut échouer à vider le tampon : on le vérifie aussi */
+    int hasError = ferror(file);
+    if (fclose(file) != 0 || hasError) {
+        return -1;
+    }
+    return 0;
+}

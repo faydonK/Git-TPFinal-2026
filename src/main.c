@@ -4,8 +4,10 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <time.h>
 #include "grid.h"
+#include "file.h"
 #include "rules.h"
 #include "display.h"
 
@@ -41,6 +43,22 @@ int main(void)
                 generation++;
                 printGrid(grid, generation);
                 break;
+            case 3: {
+                char name[64];
+                printf("Nom de la sauvegarde : ");
+                if (fgets(name, sizeof(name), stdin) == NULL) {
+                    option = 0;
+                    break;
+                }
+                name[strcspn(name, "\n")] = '\0';
+
+                if (saveGrid(grid, name) == 0) {
+                    printf("Grille sauvegardée dans %s/%s.txt\n", SAVE_DIR, name);
+                } else {
+                    printf("Erreur : impossible de sauvegarder la grille.\n");
+                }
+                break;
+            }
             default:
                 printf("Option inconnue.\n");
                 break;
