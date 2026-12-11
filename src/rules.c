@@ -20,10 +20,18 @@ int countNeighboursAlive(Cell **grid, int row, int col)
      *   ( 0,-1)   X    ( 0,+1)
      *   (+1,-1) (+1,0) (+1,+1)
      */
-    for (int i = row - 1; i <= row + 1; i++) {
-        for (int j = col - 1; j <= col + 1; j++) {
-            if (i >= 0 && j >= 0 && i < GRID_SIZE && j < GRID_SIZE) {
-                if (grid[i][j].status == ALIVE) {
+    for (int i = row - 1; i <= row + 1; i++)
+    {
+        for (int j = col - 1; j <= col + 1; j++)
+        {
+            if (i == row && j == col)
+            {
+                continue; /* la cellule n'est pas sa propre voisine */
+            }
+            if (i >= 0 && j >= 0 && i < GRID_SIZE && j < GRID_SIZE)
+            {
+                if (grid[i][j].status == ALIVE)
+                {
                     count++;
                 }
             }
@@ -34,10 +42,12 @@ int countNeighboursAlive(Cell **grid, int row, int col)
 
 int nextState(int status, int neighboursAlive)
 {
-    if (status == DEAD && neighboursAlive == 3) {
+    if (status == DEAD && neighboursAlive == 3)
+    {
         return ALIVE;
     }
-    if (status == ALIVE && (neighboursAlive == 2 || neighboursAlive == 3)) {
+    if (status == ALIVE && (neighboursAlive == 2 || neighboursAlive == 3))
+    {
         return ALIVE;
     }
     return DEAD;
@@ -47,12 +57,15 @@ int nextGeneration(Cell **grid)
 {
     /* On calcule la génération suivante à partir d'une copie figée */
     Cell **snapshot = copyGrid(grid);
-    if (snapshot == NULL) {
+    if (snapshot == NULL)
+    {
         return -1;
     }
 
-    for (int i = 0; i < GRID_SIZE; i++) {
-        for (int j = 0; j < GRID_SIZE; j++) {
+    for (int i = 0; i < GRID_SIZE; i++)
+    {
+        for (int j = 0; j < GRID_SIZE; j++)
+        {
             int neighbours = countNeighboursAlive(snapshot, i, j);
             grid[i][j].status = nextState(snapshot[i][j].status, neighbours);
         }
