@@ -158,20 +158,7 @@ Une fois le hotfix sur `main`, les deux autres doivent le récupérer dans leur 
 
 > 💡 Rappel : une branche déjà poussée puis rebasée a un historique différent de sa version distante. Un simple `git push` est refusé ; il faut utiliser `git push --force-with-lease`, qui écrase la branche distante **seulement si personne d'autre n'a poussé dessus entre-temps**. Ne faites jamais ça sur une branche partagée comme `main`.
 
-## Phase 3 — Développement des fonctionnalités
-
-Chacun crée sa branche `feature/<prenom>-<sujet>` depuis `main` et la publie sur GitHub dès le premier commit. Poussez régulièrement : la CI tourne à chaque push.
-
-À la fin du TP, le menu du jeu doit être **exactement** celui-ci :
-
-```
-1 - Génération suivante
-2 - Avancer de N générations      (Élève 2)
-3 - Sauvegarder la grille         (Élève 1)
-4 - Charger une grille            (Élève 1)
-5 - Paramètres                    (Élève 3)
-0 - Quitter
-```
+c
 
 Les trois fonctionnalités modifient toutes `printMenu()`, le `switch` de `main.c` et, pour certaines, le `Makefile` et les tests. **C'est volontaire** : vous aurez des conflits à résoudre en phase 4.
 
