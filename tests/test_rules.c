@@ -1,7 +1,3 @@
-/*
- * Tests des règles du jeu — lancés avec `make test` (et par la CI GitHub).
- */
-
 #include <stdio.h>
 #include <stdlib.h>
 #include "../src/grid.h"
@@ -9,20 +5,29 @@
 
 static int failures = 0;
 
-#define CHECK(condition, message)                         \
-    do {                                                  \
-        if (condition) {                                  \
-            printf("  OK    %s\n", message);              \
-        } else {                                          \
-            printf("  ECHEC %s\n", message);              \
-            failures++;                                   \
-        }                                                 \
+#define CHECK(condition, message)            \
+    do                                       \
+    {                                        \
+        if (condition)                       \
+        {                                    \
+            printf("  OK    %s\n", message); \
+        }                                    \
+        else                                 \
+        {                                    \
+            printf("  ECHEC %s\n", message); \
+            failures++;                      \
+        }                                    \
     } while (0)
 
 /* Clignotant horizontal centré en (5, 5) :  . . .  /  X X X  /  . . . */
 static Cell **createBlinker(void)
 {
     Cell **grid = createEmptyGrid();
+    if (grid == NULL)
+    {
+        fprintf(stderr, "Erreur : impossible d'allouer la grille.\n");
+        exit(EXIT_FAILURE);
+    }
     grid[5][4].status = ALIVE;
     grid[5][5].status = ALIVE;
     grid[5][6].status = ALIVE;
@@ -55,16 +60,15 @@ static void testBlinker(void)
 {
     printf("nextGeneration\n");
     Cell **grid = createBlinker();
-    nextGeneration(grid);
-    int vertical = grid[4][5].status == ALIVE && grid[5][5].status == ALIVE
-                   && grid[6][5].status == ALIVE && grid[5][4].status == DEAD
-                   && grid[5][6].status == DEAD;
-    CHECK(vertical, "le clignotant horizontal devient vertical");
-    nextGeneration(grid);
-    int horizontal = grid[5][4].status == ALIVE && grid[5][5].status == ALIVE
-                     && grid[5][6].status == ALIVE && grid[4][5].status == DEAD
-                     && grid[6][5].status == DEAD;
-    CHECK(horizontal, "puis redevient horizontal");
+
+    CHECK(nextGeneration(grid) == 0, "la première génération est calculée");
+    CHECK(grid[4][5].status == ALIVE && grid[5][5].status == ALIVE && grid[6][5].status == ALIVE && grid[5][4].status == DEAD && grid[5][6].status == DEAD,
+          "le clignotant horizontal devient vertical");
+
+    CHECK(nextGeneration(grid) == 0, "la deuxième génération est calculée");
+    CHECK(grid[5][4].status == ALIVE && grid[5][5].status == ALIVE && grid[5][6].status == ALIVE && grid[4][5].status == DEAD && grid[6][5].status == DEAD,
+          "puis redevient horizontal");
+
     freeGrid(grid);
 }
 
@@ -74,7 +78,8 @@ int main(void)
     testCountNeighbours();
     testBlinker();
 
-    if (failures > 0) {
+    if (failures > 0)
+    {
         printf("\n%d test(s) en échec\n", failures);
         return EXIT_FAILURE;
     }
