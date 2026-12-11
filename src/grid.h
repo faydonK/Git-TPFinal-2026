@@ -3,10 +3,11 @@
 
 #define GRID_SIZE 20
 
-#define DEAD  0
+#define DEAD 0
 #define ALIVE 1
 
-typedef struct Cell {
+typedef struct Cell
+{
     int status; /* DEAD ou ALIVE */
 } Cell;
 
@@ -21,5 +22,6 @@ Cell **copyGrid(Cell **source);
 
 /* Libère toute la mémoire d'une grille (accepte NULL). */
 void freeGrid(Cell **grid);
-
+int countAliveCells(Cell **grid);
+int gridsAreEqual(Cell **a, Cell **b);
 #endif
