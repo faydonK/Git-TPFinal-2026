@@ -59,6 +59,28 @@ int main(void)
                 }
                 break;
             }
+            case 4: {
+                char path[256];
+                printf("Chemin du fichier à charger : ");
+                if (fgets(path, sizeof(path), stdin) == NULL) {
+                    option = 0;
+                    break;
+                }
+                path[strcspn(path, "\n")] = '\0';
+
+                Cell **loaded = loadGrid(path);
+                if (loaded == NULL) {
+                    printf("Erreur : fichier introuvable ou invalide, grille conservée.\n");
+                    break;
+                }
+
+                /* La grille chargée remplace l'ancienne, qui est libérée */
+                freeGrid(grid);
+                grid = loaded;
+                generation = 0;
+                printGrid(grid, generation);
+                break;
+            }
             default:
                 printf("Option inconnue.\n");
                 break;
